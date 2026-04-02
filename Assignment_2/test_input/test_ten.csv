@@ -1,0 +1,9 @@
+RidingNum,Riding,LastName,FirstName,Party,Votes
+1,RA,Smith,John,LIB,1000
+2,RB,Wang,Li,LIB,1000
+3,RC,Brown,David,LIB,1000
+4,RD,Lee,Alex,CON,1000
+5,RE,Martin,Steve,CON,1000
+6,RF,Adams,Tom,independent,1000
+7,RG,Green,Paul,independent,1000
+8,RH,King,James,independent,1000

@@ -1,0 +1,24 @@
+Violation of LTL property F(G((~t~0 == ~T~0)))
+
+Line: 28
+Col: 5
+Description:
+
+Found an infinite, lasso-shaped execution that violates the LTL property F(G((~t~0 == ~T~0))).
+Stem:
+[L9] int t,T=10;
+VAL [T=10, \at(T, Pre)=5, \at(t, Pre)=4, t=0]
+[L12] int b;
+VAL [T=10, \at(t, Pre)=0, t=0]
+[L13] t= __VERIFIER_nondet_int()
+VAL [T=10, \at(t, Pre)=0, t=11]
+Loop:
+[L17] COND FALSE !(t < T)
+[L21] COND TRUE t > T
+[L22] COND TRUE t > T
+[L23] t = t - 1
+[L22] COND FALSE !(t > T)
+[L27] b = __VERIFIER_nondet_int()
+[L28] COND TRUE \read(b)
+[L29] t = t + 1
+End of lasso representation.

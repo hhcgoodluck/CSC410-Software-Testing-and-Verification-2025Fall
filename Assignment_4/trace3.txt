@@ -1,0 +1,164 @@
+Violation of LTL property G((1 != ~done~0 && 1 != ~safe~0))
+
+Line: 14
+Col: 1
+Description:
+
+Found an infinite, lasso-shaped execution that violates the LTL property (F((1 != ~safe~0)) || G((1 != ~done~0))).
+Stem:
+[L9] int farmer=0, fox=0, goose=0, beans=0;
+VAL [\at(beans, Pre)=7, \at(done, Pre)=8, \at(farmer, Pre)=6, \at(fox, Pre)=5, \at(goose, Pre)=4, \at(safe, Pre)=9, beans=0, done=8, farmer=0, fox=0, goose=0, safe=9]
+[L11] int safe=1;
+VAL [\at(beans, Pre)=7, \at(done, Pre)=8, \at(farmer, Pre)=6, \at(fox, Pre)=5, \at(goose, Pre)=4, \at(safe, Pre)=9, beans=0, done=8, farmer=0, fox=0, goose=0, safe=1]
+[L12] int done=0;
+VAL [\at(beans, Pre)=7, \at(done, Pre)=8, \at(farmer, Pre)=6, \at(fox, Pre)=5, \at(goose, Pre)=4, \at(safe, Pre)=9, beans=0, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L15] int choice;
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L27] COND TRUE choice == 2 && goose == farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L28] choice=2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=0, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=0, safe=1]
+[L38] COND TRUE choice == 2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=0, safe=1]
+[L38] goose = 1 - goose
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L27] COND FALSE !(choice == 2 && goose == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L29] COND FALSE !(choice == 3 && beans == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L32] choice = 0
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L38] COND FALSE !(choice == 2)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L39] COND FALSE !(choice == 3)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=0, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L27] COND FALSE !(choice == 2 && goose == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L29] COND TRUE choice == 3 && beans == farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L30] choice=3
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L38] COND FALSE !(choice == 2)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L39] COND TRUE choice == 3
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=0, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L39] beans = 1 - beans
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=3, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L27] COND TRUE choice == 2 && goose == farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L28] choice=2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=0, goose=1, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L38] COND TRUE choice == 2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=1, safe=1]
+[L38] goose = 1 - goose
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L25] COND TRUE choice == 1 && fox == farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L26] choice=1
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=0, fox=0, goose=0, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=1, fox=0, goose=0, safe=1]
+[L37] COND TRUE choice == 1
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=1, fox=0, goose=0, safe=1]
+[L37] fox = 1 - fox
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=1, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L27] COND FALSE !(choice == 2 && goose == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L29] COND FALSE !(choice == 3 && beans == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L32] choice = 0
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L38] COND FALSE !(choice == 2)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L39] COND FALSE !(choice == 3)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L45] COND FALSE !(farmer == 1 && fox == 1 && goose == 1 && beans == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=0, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L22] choice = __VERIFIER_nondet_int()
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L25] COND FALSE !(choice == 1 && fox == farmer)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L27] COND TRUE choice == 2 && goose == farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L28] choice=2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=0, fox=1, goose=0, safe=1]
+[L34] farmer = 1 - farmer
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L37] COND FALSE !(choice == 1)
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L38] COND TRUE choice == 2
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=0, safe=1]
+[L38] goose = 1 - goose
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=1, safe=1]
+[L41] COND FALSE !((fox == goose && fox != farmer) || (goose == beans && goose != farmer))
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=1, safe=1]
+[L45] COND TRUE farmer == 1 && fox == 1 && goose == 1 && beans == 1
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=0, farmer=1, fox=1, goose=1, safe=1]
+[L47] done = 1
+VAL [\at(beans, Pre)=0, \at(done, Pre)=0, \at(farmer, Pre)=0, \at(fox, Pre)=0, \at(goose, Pre)=0, \at(safe, Pre)=1, beans=1, choice=2, done=1, farmer=1, fox=1, goose=1, safe=1]
+Loop:
+End of lasso representation.
